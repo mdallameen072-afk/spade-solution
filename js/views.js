@@ -207,7 +207,7 @@ window.Spade.Views = (() => {
 
             <div class="field" data-field="phone">
               <label for="${prefix}-phone">Phone / WhatsApp / Contact *</label>
-              <input id="${prefix}-phone" name="phone" type="tel" placeholder="+1 (555) 019-2834" autocomplete="tel" required />
+              <input id="${prefix}-phone" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" required />
               <div class="field-error" aria-live="polite"></div>
             </div>
 
