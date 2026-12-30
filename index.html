@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spade Solution — Creative Studio, Analytics &amp; Business Consultancy</title>
+  <meta name="description" content="Spade Solution helps businesses worldwide diagnose problems and grow faster with video editing for all types of businesses, SEO &amp; script writing, enterprise analytical tools, custom websites, and sales consultancy." />
+  <meta name="theme-color" content="#F97316" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; form-action 'self';" />
+
+  <!-- Apply saved Day/Night theme before first paint (zero flash) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('spade_solution_theme_v1');
+        var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#app-view" class="sr-only">Skip to main content</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       PERSISTENT NAVIGATION SHELL
+       ====================================================================== -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-shell" aria-label="Primary navigation">
+      <button type="button" class="brand" data-navigate="home" aria-label="Spade Solution Home" style="background:none;border:0;padding:0 0 0 0.35rem;">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.4C9.1 6.7 4 9.7 4 14.2c0 2.7 2.1 4.6 4.7 4.6 1.5 0 2.6-.7 3.3-1.7.7 1 1.8 1.7 3.3 1.7 2.6 0 4.7-1.9 4.7-4.6 0-4.5-5.1-7.5-8-11.8Z" fill="#FFFFFF"/>
+            <path d="M10.8 17.5h2.4l.7 4.1h-3.8l.7-4.1Z" fill="#FEF08A"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-name">Spade Solution</span>
+          <span class="brand-tag">Find &amp; Solve</span>
+        </span>
+      </button>
+
+      <div class="nav-links" id="desktop-nav">
+        <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+        <button type="button" class="nav-link is-active" data-navigate="home" data-nav-item="home">Home</button>
+        <button type="button" class="nav-link" data-navigate="services" data-nav-item="services">Services</button>
+        <button type="button" class="nav-link" data-navigate="work" data-nav-item="work">Work</button>
+        <button type="button" class="nav-link" data-navigate="consultancy" data-nav-item="consultancy">Analytics</button>
+        <button type="button" class="nav-link" data-navigate="contact" data-nav-item="contact">Contact</button>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to Night mode" title="Toggle Day / Night theme">
+          <span class="theme-toggle-track" aria-hidden="true">
+            <svg class="theme-icon theme-icon--sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <svg class="theme-icon theme-icon--moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </span>
+        </button>
+        <button type="button" class="btn btn--secondary btn--sm" data-navigate="work">Case Studies</button>
+        <button type="button" class="btn btn--primary btn--sm" data-navigate="contact">
+          Talk to Sales
+          <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+        </button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-label="Mobile menu">
+    <button type="button" class="nav-link is-active" data-navigate="home" data-nav-item="home">Home</button>
+    <button type="button" class="nav-link" data-navigate="services" data-nav-item="services">Services</button>
+    <button type="button" class="nav-link" data-navigate="work" data-nav-item="work">Work &amp; Case Studies</button>
+    <button type="button" class="nav-link" data-navigate="consultancy" data-nav-item="consultancy">Analytics &amp; Advisory</button>
+    <button type="button" class="nav-link" id="mobile-theme-toggle" style="display:flex;align-items:center;justify-content:space-between;">
+      <span>Theme Mode</span>
+      <span class="mini-tag" id="mobile-theme-label">Day</span>
+    </button>
+    <button type="button" class="btn btn--primary" data-navigate="contact" style="margin-top:0.4rem;">Talk to Sales</button>
+  </div>
+
+  <!-- Floating Section Progress Rail (visible on Home scroll) -->
+  <nav class="section-rail" id="section-rail" aria-label="Home page sections"></nav>
+
+  <!-- ======================================================================
+       MAIN DYNAMIC VIEW MOUNT
+       ====================================================================== -->
+  <main id="app-view" tabindex="-1"></main>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="padding-left:0;">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2.4C9.1 6.7 4 9.7 4 14.2c0 2.7 2.1 4.6 4.7 4.6 1.5 0 2.6-.7 3.3-1.7.7 1 1.8 1.7 3.3 1.7 2.6 0 4.7-1.9 4.7-4.6 0-4.5-5.1-7.5-8-11.8Z" fill="#FFFFFF"/>
+                <path d="M10.8 17.5h2.4l.7 4.1h-3.8l.7-4.1Z" fill="#FEF08A"/>
+              </svg>
+            </span>
+            <span class="brand-wordmark">
+              <span class="brand-name">Spade Solution</span>
+              <span class="brand-tag">Find Problems. Build Solutions.</span>
+            </span>
+          </div>
+          <p style="margin-top:1rem;font-size:0.92rem;color:var(--ink-500);max-width:340px;line-height:1.65;">
+            Global freelancing studio and business consultancy helping real estate agencies, growing brands, and enterprises worldwide unlock sharper video storytelling, data clarity, and higher sales.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Navigation</h4>
+          <ul class="footer-links">
+            <li><button type="button" data-navigate="home">Home</button></li>
+            <li><button type="button" data-navigate="services">Services</button></li>
+            <li><button type="button" data-navigate="work">Case Studies</button></li>
+            <li><button type="button" data-navigate="consultancy">Analytics &amp; Advisory</button></li>
+            <li><button type="button" data-navigate="contact">Contact Sales</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Core Services</h4>
+          <ul class="footer-links">
+            <li><button type="button" data-prefill-service="Real Estate Video Editing">Real Estate Video Editing</button></li>
+            <li><button type="button" data-prefill-service="Video Editing for All Businesses">Business Video Editing</button></li>
+            <li><button type="button" data-prefill-service="SEO &amp; Script Writing">SEO &amp; Script Writing</button></li>
+            <li><button type="button" data-prefill-service="Enterprise Analytical Tools">Enterprise Analytics</button></li>
+            <li><button type="button" data-prefill-service="Custom Website Creation">Website Creation</button></li>
+            <li><button type="button" data-prefill-service="Business &amp; Sales Consultancy">Business Consultancy</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Reach Sales</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:sales@spadesolution.com">sales@spadesolution.com</a></li>
+            <li><a href="tel:+15558429310">+1 (555) 842-9310</a></li>
+            <li style="color:var(--ink-500);font-size:0.86rem;">Worldwide Remote Studio</li>
+            <li style="margin-top:0.5rem;">
+              <button type="button" class="btn btn--yellow btn--sm" data-navigate="contact">Get Free Diagnostic</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Spade Solution. All rights reserved.</span>
+        <span style="display:inline-flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+          <span>Zero 3rd-party cookies · Day &amp; Night ready</span>
+          <button type="button" class="footer-admin-link" data-navigate="admin" aria-label="Open Owner Admin Studio">Admin Card</button>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Study Modal Dialog -->
+  <dialog class="case-dialog" id="case-dialog" aria-label="Case study details">
+    <div class="dialog-scroll" id="case-dialog-body"></div>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Ordered Classic Scripts (zero-dependency, works via file:// AND http://) -->
+  <script src="js/security.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/cms.js" defer></script>
+  <script src="js/transitions.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/views.js" defer></script>
+  <script src="js/admin.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
