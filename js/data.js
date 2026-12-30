@@ -9,7 +9,7 @@ window.Spade.DATA = {
     name: 'Spade Solution',
     tagline: 'Find Problems. Build Solutions.',
     email: 'sales@spadesolution.com',
-    phone: '+1 (555) 842-9310',
+    phone: '+91 98000 00000',
     hours: 'Global coverage · Mon–Sat, 24h reply SLA',
     location: 'Operating Worldwide — Remote-First Studio & Consultancy'
   },
